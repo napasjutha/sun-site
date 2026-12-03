@@ -8,7 +8,8 @@
 <meta property="og:title" content="Sun Kongsonthana">
 <meta property="og:description" content="Product, data, and music. Computer Science at Cornell.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="media/og.jpg">
+<meta property="og:image" content="https://sun-site-six.vercel.app/media/og.jpg">
+<meta property="og:url" content="https://sun-site-six.vercel.app/">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -36,6 +37,11 @@ html{scroll-behavior:smooth}
 body{margin:0;background:var(--sky-bot);color:var(--ink);font:400 17px/1.6 var(--body);
   --gutter:clamp(20px,5vw,64px);padding-left:max(var(--gutter), env(safe-area-inset-left,0px));padding-right:max(var(--gutter), env(safe-area-inset-right,0px));overflow-x:hidden}
 canvas#scene{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block}
+/* soften the drawings behind the content column so text stays readable */
+.scene-fade{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:var(--fade,0);
+  --w:color-mix(in srgb,var(--sky-bot) 52%,transparent);
+  background:linear-gradient(90deg,transparent 0,transparent calc(50% - 700px),var(--w) calc(50% - 520px),var(--w) calc(50% + 520px),transparent calc(50% + 700px),transparent 100%)}
+@media (max-width:1100px){.scene-fade{background:var(--w)}}
 main{overflow-x:clip;position:relative;z-index:2;max-width:1080px;margin-inline:auto;text-shadow:0 0 14px var(--sky-bot),0 0 4px var(--sky-bot)}
 
 
@@ -86,6 +92,17 @@ h2{font:800 clamp(34px,5vw,56px)/1 var(--display);letter-spacing:-.035em;margin:
 @keyframes steam{50%{transform:translateY(-3px);opacity:.55}}
 @media (prefers-reduced-motion:reduce){.doodles .notes,.doodles .star,.doodles .steam,.doodles .rays,.doodles .blink,.doodles .mini{animation:none}.doodles.pre .d *{stroke-dashoffset:0}}
 @media (max-width:640px){.about-intro{grid-template-columns:1fr;gap:20px}.portrait{max-width:260px}}
+.about-txt{min-width:0;box-sizing:border-box;max-width:100%;position:relative;align-self:center;padding:34px 36px 30px;background:#fbf6ec;border:1px solid color-mix(in srgb,var(--line) 18%,transparent);border-radius:4px;box-shadow:0 1px 0 rgba(0,0,0,.04),0 18px 36px -24px rgba(60,40,20,.45);transform:rotate(-.8deg);text-shadow:none}
+.about-txt::before{content:"";position:absolute;top:-13px;left:50%;width:96px;height:26px;margin-left:-48px;transform:rotate(-3deg);background:color-mix(in srgb,var(--sun) 32%,#f5ead8);opacity:.85;border-left:1px dashed rgba(120,80,40,.18);border-right:1px dashed rgba(120,80,40,.18);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+@media (max-width:560px){.about-txt{padding:28px 20px 22px;transform:rotate(-.5deg)}}
+@media (min-width:900px){.about-intro{align-items:stretch}.about-intro .about-txt{align-self:stretch}.about-intro .pic{align-self:stretch;width:min(340px,100%)}.about-intro .pic .portrait{height:100%;aspect-ratio:auto;object-fit:cover;object-position:50% 40%}}
+.about .about-txt p.tools-p{line-height:1.65}
+.ti{white-space:nowrap;font-weight:500}
+.ti svg{width:.9em;height:.9em;vertical-align:-.1em;margin-right:.26em;fill:none;stroke:var(--ink);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.ti svg .a{stroke:var(--sun)}
+.about .about-txt p.tv{font-size:17px;margin:0;max-width:none}
+.about .about-txt p + p{margin-top:.9em;color:var(--ink);font-size:20px;max-width:36ch}
+@media (min-width:900px){.about .about-txt p + p{font-size:21px}}
 .about p + p{margin-top:16px;color:var(--muted);font-size:17px;max-width:52ch}
 
 /* tracklist */
@@ -115,6 +132,15 @@ h2{font:800 clamp(34px,5vw,56px)/1 var(--display);letter-spacing:-.035em;margin:
 
 /* tools strip in About */
 .tools{margin-top:36px}
+.tools2{display:grid;gap:14px;margin-top:24px;width:auto;max-width:100%}
+.tools2 .tr{display:grid;grid-template-columns:1fr;gap:7px}
+.tools2 .tv{margin:0;font:500 17px/1.3 var(--body);color:var(--ink);max-width:none}
+.tools2 .tcs{display:flex;flex-wrap:wrap;gap:8px}
+.tools2 .tc{display:inline-flex;align-items:center;gap:7px;padding:4px 12px 4px 4px;border:1.25px solid color-mix(in srgb,var(--line) 30%,transparent);border-radius:999px;background:color-mix(in srgb,var(--sky-bot) 72%,transparent)}
+.tools2 .tc .ic{width:28px;height:28px;border-radius:50%}
+.tools2 .tc svg{width:18px;height:18px}
+.tools2 .tc b{font:600 15px/1 var(--display);white-space:nowrap}
+@media (max-width:560px){.tools2{padding:14px 16px}.tools2 .tr{grid-template-columns:1fr;gap:8px}}
 .tools p.tools-h{font:500 12px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 12px;max-width:none}
 .tools ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 @media (max-width:900px){.tools ul{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}}
@@ -192,6 +218,12 @@ h2{font:800 clamp(34px,5vw,56px)/1 var(--display);letter-spacing:-.035em;margin:
 .case .back:hover,.case .back:focus-visible{border-color:var(--sun);color:#b85f12}
 .case-kicker{display:none;font:500 11.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--paper-muted)}
 .case-body{max-width:760px;margin:0 auto;padding:56px max(20px, env(safe-area-inset-right,0px)) 96px max(20px, env(safe-area-inset-left,0px));font-size:17.5px;line-height:1.7}
+.track .r .pl{display:inline-block;padding:3px 7px;margin:0 4px 0 0;border:1px solid color-mix(in srgb,var(--line) 35%,transparent);border-radius:999px;line-height:1}
+.track .r .pl:last-child{margin-right:0}
+.case-tools{gap:6px}
+.case-tools .pl{display:inline-block;padding:4px 9px;border:1px solid color-mix(in srgb,#b85f12 45%,transparent);border-radius:999px;line-height:1}
+.case-meta{display:flex;flex-wrap:wrap;gap:6px 22px;line-height:1.4}
+.case-meta b{font-weight:500;color:var(--paper-muted);margin-right:8px}
 .case-tag{font:500 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#b85f12;margin:0 0 14px}
 .case h1{font:800 clamp(48px,8vw,84px)/.95 var(--display);letter-spacing:-.045em;margin:0}
 .case-lede{font-size:clamp(19px,2.3vw,22px);line-height:1.5;margin:22px 0 32px;max-width:40ch;text-wrap:pretty}
@@ -231,6 +263,26 @@ h2{font:800 clamp(34px,5vw,56px)/1 var(--display);letter-spacing:-.035em;margin:
 .case blockquote p{margin:0 0 8px}
 .case .case-lede{margin:20px 0 32px}
 .case-lede.strong{font-weight:600}
+.case h1 .nw{white-space:nowrap}
+.pop-can{display:inline-block;width:.62em;height:1.03em;margin-left:.14em;vertical-align:-.08em}
+.pop-can svg{display:block;width:100%;height:100%;overflow:visible}
+.pop-can .pc-can path,.pop-can .b,.pop-can .burst{fill:none;stroke:var(--paper-ink);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.pop-can .band{fill:color-mix(in srgb,var(--sun) 22%,transparent);stroke-width:2}
+.pop-can .dot{fill:var(--sun);stroke:none}
+.pop-can .b{fill:var(--paper);transform-box:fill-box;transform-origin:center;opacity:0}
+.pop-can .burst{stroke:var(--sun);opacity:0}
+.pop-can .pc-can{transform-box:fill-box;transform-origin:50% 100%;animation:pcWiggle 3.2s ease-in-out infinite}
+.pop-can .b1{animation:pcRise 3.2s ease-out infinite}
+.pop-can .b2{animation:pcRise 3.2s ease-out .45s infinite}
+.pop-can .b3{animation:pcPop 3.2s ease-out .2s infinite}
+.pop-can .b4{animation:pcRise 3.2s ease-out .8s infinite}
+.pop-can .burst{animation:pcBurst 3.2s ease-out .2s infinite}
+@keyframes pcWiggle{0%,62%,100%{transform:rotate(0)}66%{transform:rotate(-7deg)}70%{transform:rotate(6deg)}74%{transform:rotate(-3deg)}78%{transform:rotate(0)}}
+@keyframes pcRise{0%{opacity:0;transform:translateY(8px) scale(.6)}15%{opacity:1}55%{opacity:1;transform:translateY(-14px) scale(1)}62%{opacity:0;transform:translateY(-16px) scale(1.6)}100%{opacity:0}}
+@keyframes pcPop{0%{opacity:0;transform:translateY(8px) scale(.6)}15%{opacity:1}55%{opacity:1;transform:translateY(-12px) scale(1.1)}60%{opacity:0;transform:translateY(-12px) scale(2.2)}100%{opacity:0}}
+@keyframes pcBurst{0%,56%{opacity:0;transform:scale(.6)}60%{opacity:1;transform:scale(1)}70%,100%{opacity:0;transform:scale(1.15)}}
+.pop-can .burst{transform-box:fill-box;transform-origin:50% 100%}
+@media (prefers-reduced-motion:reduce){.pop-can .pc-can,.pop-can .b,.pop-can .burst{animation:none}.pop-can .b1,.pop-can .b3{opacity:1}}
 .case h1.long{font-size:clamp(38px,5.6vw,60px);line-height:1;letter-spacing:-.035em;text-wrap:balance}
 .case-lede.long{font-size:18.5px;line-height:1.65;max-width:62ch}
 .case h2 + h3{margin-top:12px}
@@ -447,13 +499,14 @@ h2{font:800 clamp(34px,5vw,56px)/1 var(--display);letter-spacing:-.035em;margin:
 .case .pb-q{margin:-8px 0 28px;padding-left:18px;border-left:2px solid var(--sun);font:500 italic clamp(19px,2.3vw,22px)/1.45 var(--body);max-width:44ch;text-wrap:pretty}
 .case .flow{list-style:none;margin:24px 0 32px;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
 .case .flow.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.case .flow.three{grid-template-columns:repeat(3,minmax(0,1fr))}
 .case .flow li{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;padding:16px 8px 14px;border:1px solid #e6ddd0;border-radius:12px;background:var(--paper)}
 .case .flow li + li::before{content:"";position:absolute;left:-12px;top:36px;width:12px;border-top:1.25px solid var(--line)}
 .case .flow svg{width:32px;height:32px;margin-bottom:6px;fill:none;stroke:var(--line);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
 .case .flow li.end svg{stroke:var(--sun)}
 .case .flow b{font:600 14.5px/1.3 var(--display)}
 .case .flow span{font-size:13px;line-height:1.4;color:var(--paper-muted)}
-@media (max-width:640px){.case .flow,.case .flow.four{grid-template-columns:1fr;gap:10px}
+@media (max-width:640px){.case .flow,.case .flow.three,.case .flow.four{grid-template-columns:1fr;gap:10px}
   .case .flow li{flex-direction:row;flex-wrap:wrap;text-align:left;padding:10px 14px;column-gap:12px}
   .case .flow li svg{margin:0;width:26px;height:26px}
   .case .flow li span{flex-basis:100%;padding-left:38px;margin-top:-4px}
@@ -475,6 +528,31 @@ h2{font:800 clamp(34px,5vw,56px)/1 var(--display);letter-spacing:-.035em;margin:
 .case table.pb-tbl thead th{text-align:center}
 .case table.pb-tbl tbody th{font:600 15px/1.4 var(--body);letter-spacing:0;text-transform:none;color:var(--paper-ink);background:none;white-space:nowrap}
 .case table.pb-tbl tr.me th,.case table.pb-tbl tr.me td{font-weight:700;background:color-mix(in srgb,var(--sun) 10%,transparent)}
+#case-ev .pb-q{margin-top:20px}
+.case .tbl-key + p{margin-top:24px}
+.case table.ev-one td{width:auto}
+.case table.ev-tbl tbody th{font:600 15px/1.4 var(--body);letter-spacing:0;text-transform:none;color:var(--paper-ink);background:none;white-space:nowrap;border-top:1px solid #ece4d8}
+.case table.ev-tbl tbody th small{margin-left:6px;font:500 10.5px/1 var(--mono);color:#b85f12}
+.case table.ev-tbl td{width:25%;vertical-align:middle;white-space:nowrap}
+.ev-tbl .n{display:inline-block;width:1.8em;font-variant-numeric:tabular-nums}
+.ev-bar{display:inline-block;height:10px;background:#c96a16;border-radius:0 4px 4px 0;vertical-align:middle}
+@media (max-width:640px){.case table.ev-tbl{min-width:0}.ev-bar{display:none}.case table.ev-tbl th,.case table.ev-tbl td{padding:9px 8px;width:auto}.case table.ev-tbl tbody th{white-space:normal;font-size:14px}.case table.ev-tbl tbody th small{display:block;margin:3px 0 0}}
+.case table.ev-tbl tr.sum td,.case table.ev-tbl tr.sum th{font-weight:600;background:#f4ede3}
+.case .pb-mkt{margin:20px 0 32px;display:grid;gap:20px}
+.pb-mkt > div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px}
+.pb-mkt dt b{display:block;font:700 18px/1.2 var(--display)}
+.pb-mkt dt span{font-size:13.5px;line-height:1.4;color:var(--paper-muted)}
+.pb-mkt dd{margin:0}
+.pb-mkt dd strong{display:block;font:700 26px/1 var(--display);letter-spacing:-.02em}
+.pb-mkt .pb-bar{display:block;height:10px;min-width:2px;margin:9px 0 8px;background:#c96a16;border-radius:0 4px 4px 0}
+.pb-mkt dd span{display:block;font-size:15.5px;line-height:1.45}
+.pb-mkt dd small{display:block;font-size:13.5px;line-height:1.45;color:var(--paper-muted)}
+.case .pb-cards{list-style:none;margin:20px 0 32px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.case .pb-cards li{margin:0;padding:16px;border:1px solid #e6ddd0;border-radius:12px}
+.pb-cards b{display:block;font:500 11px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--paper-muted)}
+.pb-cards strong{display:block;margin:6px 0 4px;font:700 21px/1.2 var(--display);letter-spacing:-.015em}
+.pb-cards span{display:block;font-size:14px;line-height:1.45;color:var(--paper-muted)}
+@media (max-width:640px){.case .pb-cards{grid-template-columns:1fr}.pb-mkt > div{grid-template-columns:1fr;gap:6px}.pb-mkt dt{display:flex;align-items:baseline;gap:8px}}
 .case .tbl-key{margin:-14px 0 0;font:500 12px/1.5 var(--mono);color:var(--paper-muted)}
 .case .tbl-key + h2{margin-top:56px}
 .case figure.collage{margin:28px 0 36px}
@@ -554,51 +632,52 @@ h2{font:800 clamp(34px,5vw,56px)/1 var(--display);letter-spacing:-.035em;margin:
 .track:hover .go b{transform:translateX(3px)}
 @media (hover:none){.track .go{opacity:.9;transform:none}}
 .pgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:start}
-.pscreen{display:block;position:sticky;top:calc(50vh - min(19vw,230px));text-shadow:none;order:2}
+.pscreen{display:block;text-shadow:none;order:2;align-self:stretch}
 #build .tracks{order:1}
-/* tablets & phones: the screen sits above the list and stays pinned while the rows scroll under it */
+.ps-win{overflow:hidden;cursor:pointer;background:#fbf4e8;border:1.5px solid var(--line);border-radius:17px 14px 18px 13px/14px 18px 13px 17px;box-shadow:0 22px 44px -28px rgba(0,0,0,.55);transform:translateY(var(--y,0px));transition:transform .5s cubic-bezier(.3,.7,.2,1)}
+.ps-bar{display:flex;align-items:center;gap:12px;padding:11px 15px;background:#f3e8d6;border-bottom:1.5px solid #cdbfac;color:var(--paper-ink)}
+.ps-dots{display:flex;gap:6px;flex:none}
+.ps-dots i{width:10px;height:10px;border:1.4px solid #6b5c50;border-radius:50%}
+.ps-dots i:first-child{background:var(--sun);border-color:var(--sun)}
+.ps-name{font:600 14.5px/1.2 var(--display);min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ps-kind{margin-left:auto;flex:none;font:500 11px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--paper-muted)}
+.ps-img{position:relative;aspect-ratio:16/10;overflow:hidden;background:#fbf4e8}
+.ps-img::after{content:"";position:absolute;inset:0;pointer-events:none;background:#fdf7ec;mix-blend-mode:multiply}
+.ps-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s ease}
+.ps-img img.on{opacity:1}
+/* tablets & phones: the window sits above the list and stays pinned while the rows scroll under it */
 @media (max-width:899px){
   .pgrid{grid-template-columns:1fr;gap:8px}
-  .pscreen{order:0;top:0;z-index:3;margin:0 calc(var(--gutter)*-1);padding:10px var(--gutter) 18px;
+  .pscreen{order:0;position:sticky;top:0;z-index:3;margin:0 calc(var(--gutter)*-1);padding:10px var(--gutter) 18px;
     background:linear-gradient(var(--sky-bot) calc(100% - 10px),color-mix(in srgb,var(--sky-bot) 0%,transparent))}
-  .ps-rig{width:min(460px,100%);margin:0 auto}
-  .ps-cap{margin-top:4px}
+  .ps-win{width:min(460px,100%);margin:0 auto;transform:none}
 }
-@media (max-width:520px){.ps-rig{width:min(290px,80%)}.ps-case{height:22px}.ps-bar{height:24px}.ps-cloth{margin-inline:10px;padding:6px 6px 8px}.pscreen{padding-bottom:12px}}
-.ps-rig{position:relative;padding:0 6px}
-.ps-case{display:block;width:100%;height:30px;overflow:visible}
-.ps-case path,.ps-case rect,.ps-case circle,.ps-bar path,.ps-bar rect,.ps-bar circle{fill:none;stroke:var(--line);stroke-width:1.4;vector-effect:non-scaling-stroke;stroke-linecap:round}
-.ps-case rect,.ps-bar rect{fill:var(--sky-bot)}
-.ps-cloth{margin:-2px 14px 0;padding:12px 12px 16px;background:#fbf6ec;border:1.25px solid color-mix(in srgb,var(--line) 70%,transparent);border-top:0;box-shadow:0 18px 40px -26px rgba(0,0,0,.45)}
-.ps-img{position:relative;aspect-ratio:16/10;background:#f1eadc;overflow:hidden;border-radius:2px}
-.ps-img::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 50% 40%,transparent 55%,rgba(60,40,20,.12));opacity:0;transition:opacity .35s}
-.ps-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.02);transition:opacity .35s ease,transform .6s ease}
-.ps-img img.on{opacity:1;transform:none}
-.pscreen.has .ps-img::after{opacity:1}
-.ps-idle{position:absolute;inset:0;margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font:500 11.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#8a7a68;transition:opacity .3s}
-.ps-idle svg{width:54px;height:27px;fill:none;stroke:#8a7a68;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
-.ps-idle .a{stroke:var(--sun)}
-.pscreen.has .ps-idle{opacity:0}
-.ps-idle .it{display:none}
-@media (max-width:899px),(hover:none){.ps-idle .ih{display:none}.ps-idle .it{display:inline}}
-.ps-bar{display:block;width:calc(100% - 8px);height:38px;margin:-4px auto 0;overflow:visible}
-.ps-cap{margin:10px 0 0;text-align:center;font:500 11.5px/1.4 var(--mono);letter-spacing:.04em;color:var(--muted);min-height:1.4em;transition:opacity .25s}
-@media (prefers-reduced-motion:reduce){.ps-img img,.track .t,.track .go,.track::before{transition:none}}
+@media (max-width:520px){.ps-win{width:min(290px,80%)}.ps-bar{padding:8px 11px;gap:9px}.ps-dots i{width:8px;height:8px}.ps-name{font-size:13px}.ps-kind{display:none}}
+@media (prefers-reduced-motion:reduce){.ps-win,.ps-img img,.track .t,.track .go,.track::before{transition:none}}
 </style>
 
 <canvas id="scene" aria-hidden="true"></canvas>
+<div class="scene-fade" aria-hidden="true"></div>
 
 
 
 <main>
   <section class="hero" id="hello" data-i="0">
     <h1 class="wv-h"><span class="wv-txt">Hi, I'm <span class="sun-word"><span class="sr-only">Sun</span><svg class="sun-hand" aria-hidden="true" viewBox="0 -82 150 112"><text class="st sun-solid" x="2" y="0">Sun</text></svg></span></span><span class="wv-bars" aria-hidden="true"></span></h1>
-    <p class="lede"><a class="ql" href="#build"><span class="qn" aria-hidden="true">01</span><span class="qw">product</span></a><br><a class="ql" href="#read"><span class="qn" aria-hidden="true">02</span><span class="qw">data</span></a><br><a class="ql" href="#make"><span class="qn" aria-hidden="true">03</span><span class="qw">music</span></a></p>
+    <p class="lede"><a class="ql" href="#build"><span class="qn" aria-hidden="true">01</span><span class="qw">Products</span></a><br><a class="ql" href="#read"><span class="qn" aria-hidden="true">02</span><span class="qw">Data analysis</span></a><br><a class="ql" href="#grow"><span class="qn" aria-hidden="true">03</span><span class="qw">Innovation &amp; strategy</span></a><br><a class="ql" href="#make"><span class="qn" aria-hidden="true">04</span><span class="qw">Creative work</span></a></p>
   </section>
 
   <section class="about" id="about" data-i="1">
     <div class="about-intro">
-      <p>I’m a Computer Science senior at Cornell University who loves exploring new ideas, building products, and bringing things to life. I’m interested in the <span class="inf">intersection<svg viewBox="0 0 120 40" aria-hidden="true" preserveAspectRatio="none"><path d="M60 20C52 8 40 4 28 5S6 13 7 21s12 15 24 14 21-7 29-15 18-15 30-15 24 6 23 15-11 14-23 14S68 30 60 20"/></svg></span> of <span class="w-tech">technology</span>, <span class="w-inno">innovation</span>, and <span class="w-crea">creativity</span>.</p>
+      <div class="about-txt">
+        <p>I’m a Computer Science senior at Cornell University who loves making people’s experiences more <em>enjoyable</em>, whether through products, technology, process optimization, or music.</p>
+        <p>I combine <span class="w-tech">data</span> and <span class="w-crea">human insight</span> to <span class="w-inno">innovate</span> and find solutions.</p>
+        <div class="tools tools2" aria-label="Tools I work with">
+          <div class="tr"><p class="tv">I analyze with</p><div class="tcs"><span class="tc"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9.5h16M4 15h16M10 4v16"/><path d="M13 12l4 5M17 12l-4 5" class="a"/></svg></span><b>Excel</b></span><span class="tc"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20h16"/><rect x="5" y="12" width="3" height="6"/><rect x="10.5" y="8" width="3" height="10"/><rect x="16" y="4" width="3" height="14" class="a"/></svg></span><b>Power BI</b></span><span class="tc"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 4v16h16"/><path d="M6.5 15l4-5 3.5 3 5-6"/><circle cx="10.5" cy="10" r="1.3" class="a"/><circle cx="19" cy="7" r="1.3" class="a"/></svg></span><b>Tableau</b></span></div></div>
+          <div class="tr"><p class="tv">I build with</p><div class="tcs"><span class="tc"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/><path d="M14 5l-4 14" class="a"/></svg></span><b>Python</b></span><span class="tc"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10l3 2-3 2"/><path d="M12 15h5" class="a"/></svg></span><b>Claude Code</b></span></div></div>
+          <div class="tr"><p class="tv">I make sound in</p><div class="tcs"><span class="tc"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4v16M12 4v16M18 4v16"/><rect x="4" y="13" width="4" height="2.5" rx=".6"/><rect x="10" y="7" width="4" height="2.5" rx=".6" class="a"/><rect x="16" y="10" width="4" height="2.5" rx=".6"/></svg></span><b>Pro Tools</b></span><span class="tc"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12h1.5M6 9v6M8.5 6v12M11 10v4M16 8v8M18.5 10.5v3M21 12h0"/><path d="M13.5 3v18" class="a"/></svg></span><b>Reaper</b></span></div></div>
+        </div>
+      </div>
       <figure class="pic">
         <img class="portrait" src="media/sun-portrait.jpg" width="640" height="800" alt="Sun by the water with the Chicago skyline behind">
         <svg class="doodles" viewBox="0 0 340 405" aria-hidden="true">
@@ -640,19 +719,6 @@ h2{font:800 clamp(34px,5vw,56px)/1 var(--display);letter-spacing:-.035em;margin:
         </svg>
       </figure>
     </div>
-    <div class="tools">
-      <p class="tools-h">Tools I work with</p>
-      <ul>
-        <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9.5h16M4 15h16M10 4v16"/><path d="M13 12l4 5M17 12l-4 5" class="a"/></svg></span><span><b>Excel</b><small>Data</small></span></li>
-        <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/><path d="M14 5l-4 14" class="a"/></svg></span><span><b>Python</b><small>Code</small></span></li>
-        <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20h16"/><rect x="5" y="12" width="3" height="6"/><rect x="10.5" y="8" width="3" height="10"/><rect x="16" y="4" width="3" height="14" class="a"/></svg></span><span><b>Power BI</b><small>Data</small></span></li>
-        <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 4v16h16"/><path d="M6.5 15l4-5 3.5 3 5-6"/><circle cx="10.5" cy="10" r="1.3" class="a"/><circle cx="19" cy="7" r="1.3" class="a"/></svg></span><span><b>Tableau</b><small>Data</small></span></li>
-        <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10l3 2-3 2"/><path d="M12 15h5" class="a"/></svg></span><span><b>Claude Code</b><small>AI coding</small></span></li>
-        <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4v16M12 4v16M18 4v16"/><rect x="4" y="13" width="4" height="2.5" rx=".6"/><rect x="10" y="7" width="4" height="2.5" rx=".6" class="a"/><rect x="16" y="10" width="4" height="2.5" rx=".6"/></svg></span><span><b>Pro Tools</b><small>Audio</small></span></li>
-        <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12h1.5M6 9v6M8.5 6v12M11 10v4M16 8v8M18.5 10.5v3M21 12h0"/><path d="M13.5 3v18" class="a"/></svg></span><span><b>Reaper</b><small>Audio</small></span></li>
-        <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="13" height="11" rx="2"/><path d="M16 11l5-3v9l-5-3"/><path d="M8 3.5v3M6.5 5h3" class="a"/></svg></span><span><b>Higgsfield</b><small>AI video</small></span></li>
-      </ul>
-    </div>
   </section>
 
   <section id="build" data-i="2">
@@ -663,48 +729,45 @@ h2{font:800 clamp(34px,5vw,56px)/1 var(--display);letter-spacing:-.035em;margin:
       <li><button class="track" data-p="jiralite"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M15 4v16"/><rect x="4.5" y="7" width="3" height="2.5" rx=".5" class="a"/><rect x="10.5" y="7" width="3" height="2.5" rx=".5"/><rect x="10.5" y="11.5" width="3" height="2.5" rx=".5"/><rect x="16.5" y="7" width="3" height="2.5" rx=".5"/></svg></span><span class="t">JiraLite</span><span class="r">Web app</span><span class="d">Assigns work and tracks progress, so no one’s plate is too full or too empty and clients get their work on time.</span><span class="go" aria-hidden="true">read more <b>→</b></span></button></li>
       <li><button class="track" data-p="filewatcher"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M8.5 14.5c1.6-2.4 5.4-2.4 7 0-1.6 2.4-5.4 2.4-7 0z" class="a"/><circle cx="12" cy="14.5" r="1" class="a"/></svg></span><span class="t">File Watcher</span><span class="r">Monitoring tool</span><span class="d">Catches late, missing, stuck and duplicate files across different file sources, so problems get fixed before they cost money.</span><span class="go" aria-hidden="true">read more <b>→</b></span></button></li>
       <li><button class="track" data-p="medsim"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3v5a4 4 0 0 0 8 0V3"/><path d="M10 12v3a4 4 0 0 0 8 0v-2"/><circle cx="18" cy="11" r="2" class="a"/></svg></span><span class="t">MedSimAI</span><span class="r">Feature</span><span class="d">Gives moment-by-moment feedback in a medical-simulation app used at Cornell, Yale and UCSF, so students know exactly where to improve.</span><span class="go" aria-hidden="true">read more <b>→</b></span></button></li>
-      <li><button class="track" data-p="alphavet"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="15.5" rx="4" ry="3.5" class="a"/><circle cx="6.5" cy="10.5" r="1.8"/><circle cx="17.5" cy="10.5" r="1.8"/><circle cx="9.5" cy="6.5" r="1.8"/><circle cx="14.5" cy="6.5" r="1.8"/></svg></span><span class="t">Alphavet</span><span class="r">Prototype</span><span class="d">Records the vet visit, summarizes it and sends medication reminders, so pets get the care they need and stay healthy.</span><span class="go" aria-hidden="true">read more <b>→</b></span></button></li>
-      <li><button class="track" data-p="robot"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M12 6v15"/><path d="M7 11l1.5-2 1.5 2M7 14l1.5 2 1.5-2" class="a"/></svg></span><span class="t">Robots That Call Elevators</span><span class="r">Prototype</span><span class="d">Lets delivery robots call and ride elevators on their own, so no one has to walk them from floor to floor.</span><span class="go" aria-hidden="true">read more <b>→</b></span></button></li>
+      <li><button class="track" data-p="alphavet"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="15.5" rx="4" ry="3.5" class="a"/><circle cx="6.5" cy="10.5" r="1.8"/><circle cx="17.5" cy="10.5" r="1.8"/><circle cx="9.5" cy="6.5" r="1.8"/><circle cx="14.5" cy="6.5" r="1.8"/></svg></span><span class="t">Alphavet</span><span class="r">Hackathon</span><span class="d">Records the vet visit, summarizes it and sends medication reminders, so pets get the care they need and stay healthy.</span><span class="go" aria-hidden="true">read more <b>→</b></span></button></li>
+      <li><button class="track" data-p="robot"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M12 6v15"/><path d="M7 11l1.5-2 1.5 2M7 14l1.5 2 1.5-2" class="a"/></svg></span><span class="t">Robots That Call Elevators</span><span class="r">System and communication</span><span class="d">Lets delivery robots call and ride elevators on their own, so no one has to walk them from floor to floor.</span><span class="go" aria-hidden="true">read more <b>→</b></span></button></li>
     </ol>
     <aside class="pscreen" aria-hidden="true">
-      <div class="ps-rig">
-        <svg class="ps-case" viewBox="0 0 400 34" preserveAspectRatio="none"><path d="M6 10h388M6 22h388"/><rect x="2" y="8" width="396" height="16" rx="8"/><path d="M200 2v6"/><circle cx="200" cy="2" r="1.5"/></svg>
-        <div class="ps-cloth">
-          <div class="ps-img">
-          <img src="media/pp/jiralite.jpg" alt="" data-k="jiralite" loading="lazy" width="880" height="550">
-          <img src="media/pp/filewatcher.jpg" alt="" data-k="filewatcher" loading="lazy" width="880" height="550">
-          <img src="media/pp/medsim.jpg" alt="" data-k="medsim" loading="lazy" width="880" height="550">
-          <img src="media/pp/alphavet.jpg" alt="" data-k="alphavet" loading="lazy" width="880" height="550">
-          <img src="media/pp/robot.jpg" alt="" data-k="robot" loading="lazy" width="880" height="550">
-            <p class="ps-idle"><svg viewBox="0 0 48 24"><rect x="4" y="6" width="22" height="14" rx="3"/><circle cx="15" cy="13" r="4"/><path d="M26 10l16-6M26 16l16 6" class="a"/></svg><span class="ih">hover a project</span><span class="it">scroll to preview</span></p>
-          </div>
+      <div class="ps-win">
+        <div class="ps-bar"><span class="ps-dots"><i></i><i></i><i></i></span><span class="ps-name"></span><span class="ps-kind"></span></div>
+        <div class="ps-img">
+          <img src="media/pp/win-jiralite.jpg" alt="" data-k="jiralite" loading="lazy" width="1040" height="650">
+          <img src="media/pp/win-filewatcher.jpg" alt="" data-k="filewatcher" loading="lazy" width="1040" height="650">
+          <img src="media/pp/win-medsim.jpg" alt="" data-k="medsim" loading="lazy" width="1040" height="650">
+          <img src="media/pp/win-alphavet.jpg" alt="" data-k="alphavet" loading="lazy" width="1040" height="650">
+          <img src="media/pp/win-robot.jpg" alt="" data-k="robot" loading="lazy" width="1040" height="650">
         </div>
-        <svg class="ps-bar" viewBox="0 0 400 40" preserveAspectRatio="none"><rect x="10" y="2" width="380" height="8" rx="4"/><path d="M200 10v14"/><circle cx="200" cy="29" r="5"/></svg>
       </div>
-      <p class="ps-cap" data-caps='{"jiralite": "JiraLite", "filewatcher": "File Watcher", "medsim": "MedSimAI", "alphavet": "Alphavet", "robot": "Robots That Call Elevators"}'>&nbsp;</p>
     </aside>
     </div>
   </section>
 
   <section id="read" data-i="3">
     <h2>Data analysis</h2>
-    <p class="intro">cleaning, modeling, visualizing, and telling stories</p>
+    <p class="intro">cleaning, modeling, visualizing, finding insights, and telling stories</p>
     <ol class="tracks">
-      <li><button class="track" data-p="major"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2.5 9 12 5l9.5 4L12 13z"/><path d="M6.5 11v4.5c3 2.5 8 2.5 11 0V11"/><path d="M21.5 9v5" class="a"/></svg></span><span class="t">Choosing a major</span><span class="r">Excel · Tableau</span><span class="d">Which major should I choose if I want a high salary, a stable job, and low risk?</span><span class="wave"><i></i><i></i><i></i><i></i></span></button></li>
-      <li><button class="track" data-p="cafe"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 9h11v6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4z"/><path d="M16 11h1.5a2 2 0 0 1 0 4H16"/><path d="M8.5 3.5c0 1.5 1.2 1.5 1.2 3M12 3.5c0 1.5 1.2 1.5 1.2 3" class="a"/></svg></span><span class="t">Café sales</span><span class="r">Excel · Power BI</span><span class="d">Should my café be dine-in, takeaway-only, or hybrid?</span><span class="wave"><i></i><i></i><i></i><i></i></span></button></li>
+      <li><button class="track" data-p="major"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2.5 9 12 5l9.5 4L12 13z"/><path d="M6.5 11v4.5c3 2.5 8 2.5 11 0V11"/><path d="M21.5 9v5" class="a"/></svg></span><span class="t">Choosing a major</span><span class="r"><span class="pl">Excel</span><span class="pl">Tableau</span></span><span class="d">Which major should I choose if I want a high salary, a stable job, and low risk?</span><span class="wave"><i></i><i></i><i></i><i></i></span></button></li>
+      <li><button class="track" data-p="cafe"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 9h11v6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4z"/><path d="M16 11h1.5a2 2 0 0 1 0 4H16"/><path d="M8.5 3.5c0 1.5 1.2 1.5 1.2 3M12 3.5c0 1.5 1.2 1.5 1.2 3" class="a"/></svg></span><span class="t">Café sales</span><span class="r"><span class="pl">Excel</span><span class="pl">Power BI</span></span><span class="d">Should my café be dine-in, takeaway-only, or hybrid?</span><span class="wave"><i></i><i></i><i></i><i></i></span></button></li>
+      <li><button class="track" data-p="ev"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="10" height="18" rx="1.5"/><path d="M14 10h2a2 2 0 0 1 2 2v4a1.5 1.5 0 0 0 3 0V9l-3-3"/><path d="M10 7l-2.5 5h3L8 17" class="a"/></svg></span><span class="t">EV chargers</span><span class="r"><span class="pl">Excel</span></span><span class="d">Where should 30 new EV chargers go to serve the most demand and still reach equity-priority areas?</span><span class="wave"><i></i><i></i><i></i><i></i></span></button></li>
     </ol>
   </section>
 
   <section id="grow" data-i="4">
-    <h2>Business development</h2>
-    <p class="intro">innovating and growing ideas</p>
+    <h2>Innovation &amp; strategy</h2>
+    <p class="intro">startup, products, and strategy</p>
     <ol class="tracks">
-      <li><button class="track" data-p="prepbuddy"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 12.5a3.5 3.5 0 1 1 1.6-6.6 3.5 3.5 0 0 1 6.8 0A3.5 3.5 0 1 1 17 12.5V19H7z"/><path d="M7 16h10" class="a"/></svg></span><span class="t">PrepBuddy</span><span class="r">Simulated startup</span><span class="d">A global live cook-along marketplace.</span><span class="wave"><i></i><i></i><i></i><i></i></span></button></li>
+      <li><button class="track" data-p="prepbuddy"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 12.5a3.5 3.5 0 1 1 1.6-6.6 3.5 3.5 0 0 1 6.8 0A3.5 3.5 0 1 1 17 12.5V19H7z"/><path d="M7 16h10" class="a"/></svg></span><span class="t">PrepBuddy</span><span class="r"><span class="pl">Simulated startup</span></span><span class="d">A global live cook-along marketplace.</span><span class="wave"><i></i><i></i><i></i><i></i></span></button></li>
+      <li><button class="track" data-p="poppi"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 3h8l1.5 3v12L16 21H8l-1.5-3V6z"/><path d="M6.5 6h11M6.5 18h11"/><circle cx="12" cy="12" r="2.6" class="a"/></svg></span><span class="t">Let Poppi Be Poppi</span><span class="r"><span class="pl">Strategy essay</span></span><span class="d">What happens when a big company buys a brand it couldn’t have built?</span><span class="wave"><i></i><i></i><i></i><i></i></span></button></li>
     </ol>
   </section>
 
   <section id="make" data-i="5">
-    <h2>Creative</h2>
+    <h2>Creative work</h2>
     <p class="intro">sound design, scoring, clubs, and other side quests</p>
     <div class="crows">
       <div class="crow">
@@ -734,7 +797,7 @@ h2{font:800 clamp(34px,5vw,56px)/1 var(--display);letter-spacing:-.035em;margin:
         </div>
         <div class="crow-txt">
           <h3>Cornell Thai Association</h3>
-          <p class="crow-tag">Co-President (2025–2026) · Marketing lead (2024–2025)</p>
+          <p class="crow-tag">Co-President, 2025–2026<br>Marketing lead, 2024–2025</p>
           <p>I produced fun content, reels and TikToks, and organized wholesome events. Last year, I brought Cornell’s first-ever Songkran celebration to life with two Southeast Asian student associations, securing $3K in funding and attracting 250+ attendees from the Southeast Asian community across upstate New York.</p>
         </div>
       </div>
@@ -767,7 +830,7 @@ h2{font:800 clamp(34px,5vw,56px)/1 var(--display);letter-spacing:-.035em;margin:
     <span class="case-kicker" id="cKick">Products · Case study</span>
   </header>
   <article class="case-body" id="case-jiralite" hidden>
-    <p class="case-tag">Designer · Developer</p>
+    <p class="case-tag case-meta"><span><b>Role</b>Designer, developer</span></p>
     <h1 id="cTitle-jiralite">JiraLite</h1>
     <p class="case-lede long">A lightweight issue-management platform</p>
     <figure class="video"><video controls muted playsinline preload="none" poster="media/jira-poster.jpg" src="media/jira-demo.mp4" aria-label="JiraLite demo video"></video><figcaption>30-second demo</figcaption></figure>
@@ -862,7 +925,7 @@ h2{font:800 clamp(34px,5vw,56px)/1 var(--display);letter-spacing:-.035em;margin:
     <footer class="case-end"></footer>
   </article>
   <article class="case-body" id="case-filewatcher" hidden>
-    <p class="case-tag">Developer</p>
+    <p class="case-tag case-meta"><span><b>Role</b>Developer</span></p>
     <h1 id="cTitle-filewatcher">File Watcher</h1>
     <p class="case-lede">File Watcher catches late, missing, stuck and duplicate files across a client's file sources and alerts the right person, built entirely inside Microsoft D365, with no servers to host.</p>
     <h2>The problem</h2>
@@ -885,7 +948,7 @@ h2{font:800 clamp(34px,5vw,56px)/1 var(--display);letter-spacing:-.035em;margin:
     <footer class="case-end"></footer>
   </article>
   <article class="case-body" id="case-medsim" hidden>
-    <p class="case-tag">Undergrad researcher · UX/UI · Prompt engineer</p>
+    <p class="case-tag case-meta"><span><b>Role</b>Undergraduate UX/UI researcher, feature developer</span></p>
     <h1 id="cTitle-medsim">MedSimAI</h1>
     <p class="case-lede long">From Spring 2023 to Spring 2025, I was an undergraduate researcher in the MedSimAI lab at Cornell, working on feature design, UX and user research. MedSimAI is an AI-powered standardized-patient simulation platform used by 100+ medical educators and students at Cornell, Yale and UCSF. I designed the <strong>Performance Replay feature</strong>, the <strong>Self-Reflection interface</strong> and an <strong>SRL Dashboard</strong>, shaped the overall user experience, and interviewed medical educators and students to keep the platform aligned with real teaching practices and student needs.</p>
     <h2>The core idea: self-regulated learning</h2>
@@ -937,7 +1000,7 @@ h2{font:800 clamp(34px,5vw,56px)/1 var(--display);letter-spacing:-.035em;margin:
     <footer class="case-end"></footer>
   </article>
   <article class="case-body" id="case-alphavet" hidden>
-    <p class="case-tag">Hackathon · Prototype</p>
+    <p class="case-tag case-meta"><span><b>Role</b>Designer, developer</span></p>
     <h1 id="cTitle-alphavet">Alphavet</h1>
     <p class="case-lede long">Alphavet is a preventive-care tool that aims to raise pet owners' compliance with their vet's prescription. It helps owners understand what was said in the exam room and follow through at home, so fewer pets come back sicker than they left. The team of five built it in a weekend at the Cornell Animal Health Hackathon in February 2026, bringing backgrounds in public administration, veterinary medicine, biomedical engineering and computer science. I built a responsive prototype, turning insights from interviews with the veterinary students on our team and the vet judges into features.</p>
     <figure class="video"><video controls muted playsinline preload="none" poster="media/alphavet-poster.jpg" src="media/alphavet-demo.mp4" aria-label="Alphavet demo video"></video><figcaption>Demo</figcaption></figure>
@@ -969,6 +1032,11 @@ h2{font:800 clamp(34px,5vw,56px)/1 var(--display);letter-spacing:-.035em;margin:
     <figure class=""><img src="media/cs/alphavet-9.png" width="1500" height="1050" alt="Pet health profile with next visit, upcoming medication, recent visit and active medications" loading="lazy"></figure>
     <h2>How I built it</h2>
     <p>I designed the screens in Subframe, then built them into a working React and TypeScript app, all within the hackathon weekend. I worked closely with the two veterinary students on my team and interviewed the vets who were judging to gather requirements, then designed and iterated based on their feedback.</p>
+    <h2>Vets’ takes</h2>
+    <p>While we brainstormed, we brought our idea to the vets judging the hackathon. The response was more than we expected. Judges filled our room to give advice, and many were excited about helping owners follow through at home.</p>
+    <p>Not everyone was convinced. Some vets doubted using AI at all, and their concern was fair. A summary that gets a dose or a warning wrong could put a pet at risk, and the vet’s name would be attached to it. It was one of the most important points anyone raised all weekend.</p>
+    <p class="pb-q">The people who agree with you tell you what’s working. The people who don’t tell you what could break it.</p>
+    <p>It’s easy to treat interest as validation. But praise mostly confirms what you already believe, which is <strong>confirmation bias</strong> at work. The skeptics pointed to the risk we hadn’t taken seriously enough, and if a tool like this ever reaches real clinics, they’re the people it has to win over first. Since then, I’ve made a point of looking for the people who disagree, not just the ones who say yes.</p>
     <h2>Where it fits</h2>
     <p>Alphavet reaches owners through vet practices, with roughly 34,000 in the U.S., rather than having to win pet owners one by one. The team's business model combined native, in-app placements with partnerships such as telehealth and pet food brands, and data licensing for research and market insights.</p>
     <h2>Next steps</h2>
@@ -982,7 +1050,7 @@ h2{font:800 clamp(34px,5vw,56px)/1 var(--display);letter-spacing:-.035em;margin:
     <footer class="case-end"></footer>
   </article>
   <article class="case-body" id="case-robot" hidden>
-    <p class="case-tag">IoT · Software</p>
+    <p class="case-tag case-meta"><span><b>Role</b>Software and communication</span></p>
     <h1 id="cTitle-robot" class="long">Robots That Ride Elevators Autonomously</h1>
     <p class="case-lede long">In Summer 2025, as a research intern at the National University of Singapore (SERIUS program), I worked with an IoT consultancy on a middleware system that lets autonomous robots call and ride elevators in multi-floor buildings. In a three-person team, I owned the software and communication layer: firmware microcontrollers, a long-range radio link between the robot and the elevator, the web interface for users, and the integration plan.</p>
     <h2>The problem</h2>
@@ -1023,7 +1091,7 @@ h2{font:800 clamp(34px,5vw,56px)/1 var(--display);letter-spacing:-.035em;margin:
     <footer class="case-end"></footer>
   </article>
   <article class="case-body" id="case-major" hidden>
-    <p class="case-tag">Capstone · Data analyst</p>
+    <p class="case-tag case-meta case-tools"><span class="pl">Excel</span><span class="pl">Tableau</span></p>
     <h1 id="cTitle-major" class="long">Choosing a College Major Under Uncertainty</h1>
     <p class="case-lede long">This was part of my capstone project, built by a team of five. I led the team’s <strong>data visualization and insight generation</strong>. We worked from national salary and employment data by major, covering 1993 to 2015, from the National Science Foundation’s <a href="https://ncses.nsf.gov/surveys/national-survey-college-graduates" target="_blank" rel="noopener">National Survey of College Graduates</a>.</p>
     <h2>Population &amp; problem</h2>
@@ -1065,7 +1133,7 @@ h2{font:800 clamp(34px,5vw,56px)/1 var(--display);letter-spacing:-.035em;margin:
     <footer class="case-end"></footer>
   </article>
   <article class="case-body" id="case-cafe" hidden>
-    <p class="case-tag">Data analysis</p>
+    <p class="case-tag case-meta case-tools"><span class="pl">Excel</span><span class="pl">Power BI</span></p>
     <h1 id="cTitle-cafe" class="long">Takeaway, Dine-In or Both? A Café Under Rent Pressure</h1>
     <p class="case-lede long">This is a personal data project built on a public <a href="https://www.kaggle.com/datasets/ahmedmohamed2003/cafe-sales-dirty-data-for-cleaning-training/data" target="_blank" rel="noopener">Kaggle café sales dataset</a> of 10,000 transactions. I cleaned the data in Excel, visualized it in Power BI, and pulled out insights for a café weighing its options under rising rent.</p>
     <h2>Population &amp; problem</h2>
@@ -1107,54 +1175,150 @@ h2{font:800 clamp(34px,5vw,56px)/1 var(--display);letter-spacing:-.035em;margin:
     <li>Ahmed Mohamed, “Cafe Sales – Dirty Data for Cleaning Training,” Kaggle dataset. <a href="https://www.kaggle.com/datasets/ahmedmohamed2003/cafe-sales-dirty-data-for-cleaning-training/data" target="_blank" rel="noopener">kaggle.com</a></li> </ol> 
     <footer class="case-end"></footer>
   </article>
+  <article class="case-body" id="case-ev" hidden>
+    <p class="case-tag case-meta case-tools"><span class="pl">Excel</span></p>
+    <h1 id="cTitle-ev" class="long">Where Should 30 EV Chargers Go?</h1>
+    <p class="case-lede long">This project uses a class dataset of EV charging sessions across ten Ithaca neighborhoods. I cleaned the data in <strong>Excel and Power Query</strong> and built an allocation model with <strong>Solver</strong> to decide where new chargers should go.</p>
+    <h2>Population &amp; problem</h2>
+    <p>A city has money for new EV chargers, but not enough for every neighborhood to get as many as it wants. Put them in the wrong place and they sit empty, while drivers elsewhere wait. Concentrate them too much and some residents are left out of the switch to electric.</p>
+    <p class="pb-q">Where should 30 new chargers go to serve the most demand, while still reaching equity-priority neighborhoods?</p>
+    <h2>The system</h2>
+    <p>Drivers charge at public stations, and each session records the place, the charger type and the energy used. Each neighborhood also has a <strong>demand index</strong> showing how much it needs new chargers, and some are marked as equity priorities. The model turns those inputs into a plan for where to build.</p>
+    <h2>Decision &amp; constraints</h2>
+    <p>The decision is how many Level 2 and DC fast chargers each neighborhood gets.</p>
+    <ul class="pb-cards">
+      <li><b>Budget</b><strong>$900K</strong><span>$18K per Level 2 charger, $95K per DC fast charger</span></li>
+      <li><b>Total</b><strong>30 chargers</strong><span>at most, with no more than 10 fast chargers</span></li>
+      <li><b>Coverage</b><strong>6 neighborhoods</strong><span>at least, including 3 equity-priority areas</span></li>
+    </ul>
+    <h2>How the analysis works</h2>
+    <p><strong>Data cleaning</strong></p>
+    <p>The 268 charging sessions were messy. Charger types were written many ways, like “lvl2” and “DC Fast,” and neighborhood names had inconsistent spacing and capitals. I logged every cleaning step along with why it mattered and how it could affect the results.</p>
+    <div class="tbl"><table>
+      <thead><tr><th scope="col">Step</th><th scope="col">Why</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Standardized charger types to L2 and DCFC</th><td>Unclear types stayed “Unknown,” so I didn’t assume them</td></tr>
+        <tr><th scope="row">Removed duplicate rows</th><td>So repeated sessions wouldn’t skew the totals</td></tr>
+        <tr><th scope="row">Left missing prices blank</th><td>Instead of filling them with a made-up number</td></tr>
+        <tr><th scope="row">Fixed neighborhood names</th><td>So every session is counted under the right neighborhood</td></tr>
+      </tbody>
+    </table></div>
+    <p><strong>Reshaping the data</strong></p>
+    <p>I used Power Query to unpivot the sessions so each row is one neighborhood on one day, then built a pivot table of energy used per neighborhood. That made it possible to compare usage by place and by date.</p>
+    <p><strong>The model</strong></p>
+    <p>In Solver, each charger is worth its neighborhood’s demand index, and the goal is to maximize total demand served. The model chooses how many of each charger type to place in each neighborhood, within the budget, the charger limits and the coverage rules.</p>
+    <h2>Key insights</h2>
+    <p><strong>The charger cap, not the budget, was the real limit</strong></p>
+    <div class="tbl"><table class="ev-tbl ev-one">
+      <thead><tr><th scope="col"></th><th scope="col">Demand index</th><th scope="col">Chargers</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Lansing</th><td>83</td><td><span class="n">25</span><i class="ev-bar" style="width:60.0%" aria-hidden="true"></i></td></tr>
+        <tr><th scope="row">Meadowbrook <small>equity</small></th><td>79</td><td><span class="n">1</span><i class="ev-bar" style="width:2.4%" aria-hidden="true"></i></td></tr>
+        <tr><th scope="row">South Hill <small>equity</small></th><td>61</td><td><span class="n">1</span><i class="ev-bar" style="width:2.4%" aria-hidden="true"></i></td></tr>
+        <tr><th scope="row">Cayuga Heights</th><td>59</td><td><span class="n">1</span><i class="ev-bar" style="width:2.4%" aria-hidden="true"></i></td></tr>
+        <tr><th scope="row">West Hill <small>equity</small></th><td>53</td><td><span class="n">1</span><i class="ev-bar" style="width:2.4%" aria-hidden="true"></i></td></tr>
+        <tr><th scope="row">Downtown <small>equity</small></th><td>49</td><td><span class="n">1</span><i class="ev-bar" style="width:2.4%" aria-hidden="true"></i></td></tr>
+        <tr><th scope="row">Fall Creek</th><td>82</td><td><span class="n">0</span></td></tr>
+        <tr><th scope="row">East Hill</th><td>52</td><td><span class="n">0</span></td></tr>
+        <tr><th scope="row">Triphammer</th><td>46</td><td><span class="n">0</span></td></tr>
+        <tr><th scope="row">Collegetown</th><td>40</td><td><span class="n">0</span></td></tr>
+        <tr class="sum"><th scope="row">Total</th><td></td><td>30 · $540K</td></tr>
+      </tbody>
+    </table></div>
+    <p class="tbl-key">all 30 are Level 2 · equity = equity-priority area</p>
+    <p>Solver used all 30 chargers but only $540K of the $900K budget, leaving $360K unspent. If the 30-charger cap were raised, it would keep adding Level 2 chargers in Lansing, which has the highest demand index.</p>
+    <p><strong>Cheaper chargers always won</strong></p>
+    <p>The demand index gives a fast charger the same value as a Level 2 charger, even though it costs more than five times as much. So the model never chose a fast charger.</p>
+    <h2>Limitations &amp; equity</h2>
+    <p><strong>Missing data can hide demand.</strong> I left missing prices and session times blank instead of guessing, but that could undercount neighborhoods with high demand and incomplete records.</p>
+    <p><strong>Installation difficulty isn’t in the model.</strong> Some neighborhoods are rated hard to install in, which the model doesn’t see, so it can send chargers where they’re hardest to build. Next time, I would score installation difficulty and add it as a constraint.</p>
+    <footer class="case-end"></footer>
+  </article>
   <article class="case-body" id="case-prepbuddy" hidden>
-    <p class="case-tag">Simulated startup</p>
+    <p class="case-tag case-meta"><span><b>Role</b>CTO</span></p>
     <h1 id="cTitle-prepbuddy">PrepBuddy</h1>
     <p class="case-lede long">PrepBuddy started with my own problem. When I moved off campus, I no longer had time to cook, but I still wanted to eat well. My options weren’t great. Eating out was expensive. The meal plan had limited options that never quite matched what I was craving, and the chicken was sometimes dry or a little undercooked.</p>
     <p class="pb-q">What’s the healthy alternative to cooking and eating out for off-campus college students who aren’t on a meal plan?</p>
     <p>PrepBuddy was our answer, a simulated startup I developed as part of Cornell’s entrepreneurship class. As CTO, I led the product end to end, from idea to features to UX/UI, and shaped the business model.</p>
-    <h2>The first idea</h2>
-    <p>Our first idea sent a “prep buddy” to a student’s kitchen to batch-cook their meals for the week. Students picked their meals, used their own groceries or had them delivered, and AI built the meal plan.</p>
+
+    <h2>Pain point</h2>
+    <p>It wasn’t only me. Students are busy, eating out is expensive, and meal prep is a hassle. Every option asked you to give something up: time, money, or the food you actually wanted.</p>
+    <h2>Solution</h2>
+    <p>Our first idea sent a “prep buddy” to a student’s kitchen to batch-cook their meals for the week. Students picked their meals, used their own groceries or had them delivered, and AI built the meal plan. If they’d rather cook themselves, a buddy could guide them live over video instead.</p>
     <ol class="flow" aria-label="How the first idea worked">
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><b>Book a session</b></li>
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7h10M9 12h10M9 17h10M5 7h.01M5 12h.01M5 17h.01"/></svg><b>Pick meals</b><span>AI builds the plan</span></li>
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><b>Get groceries</b><span>your own or delivered</span></li>
-      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 13a4 4 0 1 1 2-7.5 4 4 0 0 1 6 0A4 4 0 1 1 17 13v6H7z"/><path d="M7 16h10"/></svg><b>A prepper cooks</b><span>in your kitchen</span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 13a4 4 0 1 1 2-7.5 4 4 0 0 1 6 0A4 4 0 1 1 17 13v6H7z"/><path d="M7 16h10"/></svg><b>Meal prep</b><span>a prepper cooks, or guides you live</span></li>
       <li class="end"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="5" rx="1.5"/><rect x="4" y="13" width="16" height="6" rx="1.5"/></svg><b>Eat all week</b></li>
     </ol>
-    <h2>Where it fits</h2>
+    <h3>Competitive landscape</h3>
     <p>Cooking yourself is cheap but takes time. Delivery apps are easy but expensive. PrepBuddy aimed for the empty space in between: affordable, convenient and healthy.</p>
     <figure class="pb-map">
-      <svg viewBox="0 0 420 330" role="img" aria-label="Price versus convenience map: cooking yourself is cheap and low convenience, delivery apps are expensive and high convenience, PrepBuddy aims for cheap and high convenience">
+      <svg viewBox="0 0 420 330" role="img" aria-label="Price versus convenience map: cooking yourself is cheap and low convenience, recipe apps and eating out are low convenience, delivery apps and ChefPop are expensive and high convenience, PlateDrop is fairly cheap and slightly convenient, PrepBuddy aims for cheap and high convenience">
         <path class="ax" d="M210 24V300M40 162H380"/>
         <path class="ax" d="M204 30l6-8 6 8M204 294l6 8 6-8M46 156l-8 6 8 6M374 156l8 6-8 6"/>
         <text x="210" y="14" class="lb">High convenience</text>
         <text x="210" y="322" class="lb">Low convenience</text>
         <text x="40" y="184" class="lb" text-anchor="start">Cheap</text>
         <text x="380" y="184" class="lb" text-anchor="end">Expensive</text>
-        <rect class="zone" x="52" y="34" width="146" height="116" rx="10"/>
-        <circle class="pt" cx="96" cy="250" r="6"/><text x="110" y="255" class="nm" text-anchor="start">Cook it yourself</text>
+        <rect class="zone" x="52" y="44" width="146" height="76" rx="10"/>
+        <circle class="pt" cx="96" cy="250" r="6"/><text x="96" y="274" class="nm" text-anchor="middle">Cook it yourself</text>
         <circle class="pt" cx="320" cy="70" r="6"/><text x="306" y="98" class="nm" text-anchor="middle">Delivery apps</text>
-        <circle class="pt" cx="280" cy="210" r="6"/><text x="294" y="215" class="nm" text-anchor="start">Eating out</text>
+        <circle class="pt" cx="280" cy="200" r="6"/><text x="294" y="205" class="nm" text-anchor="start">Eating out</text>
+        <circle class="pt" cx="345" cy="126" r="6"/><text x="333" y="148" class="nm" text-anchor="middle">ChefPop</text>
+        <circle class="pt" cx="176" cy="136" r="6"/><text x="164" y="141" class="nm" text-anchor="end">PlateDrop</text>
+        <circle class="pt" cx="232" cy="248" r="6"/><text x="246" y="253" class="nm" text-anchor="start">Recipe apps</text>
         <circle class="pt me" cx="120" cy="78" r="8"/><text x="120" y="108" class="nm me">PrepBuddy</text>
       </svg>
     </figure>
-    <h2>The market</h2>
-    <p>About 19.5 million students attend U.S. colleges, and around 60% of them live off campus and cook for themselves. That’s roughly 11.7 million students. If 5% of them adopted PrepBuddy, it would reach about 585,000 users.</p>
-    <h2>Why we pivoted</h2>
-    <p>Two problems kept coming up. Having a stranger come into someone’s home raised safety concerns. Paying a person to cook in every kitchen also made each session expensive, which went against the whole point of being affordable.</p>
+    <h3>Market size</h3>
+    <p>We started with the people we knew best: college students.</p>
+    <dl class="pb-mkt" aria-label="First market sizing">
+      <div><dt><b>TAM</b><span>Total market</span></dt><dd><strong>19.5M</strong><i class="pb-bar" style="width:100%" aria-hidden="true"></i><span>All U.S. college students</span><small>enrollment, National Center for Education Statistics</small></dd></div>
+      <div><dt><b>SAM</b><span>Who we could serve</span></dt><dd><strong>11.7M</strong><i class="pb-bar" style="width:60%" aria-hidden="true"></i><span>Off-campus students who make their own meals</span><small>19.5M × 60% living off campus</small></dd></div>
+      <div><dt><b>SOM</b><span>Who we could win</span></dt><dd><strong>585K</strong><i class="pb-bar" style="width:3%" aria-hidden="true"></i><span>Students who meal prep with PrepBuddy</span><small>11.7M × 5% adoption</small></dd></div>
+    </dl>
+    <h3>Business model</h3>
+    <ul class="pb-cards">
+      <li><b>Commission</b><strong>20%</strong><span>on every booking</span></li>
+      <li><b>Meal plans</b><strong>$50 / 14 meals</strong><span>or $175 for 56 meals</span></li>
+      <li><b>Grocery affiliates</b><strong>Referral fees</strong><span>from stores that fill the auto-cart</span></li>
+    </ul>
+    <h2>Challenges</h2>
+    <p>Two problems kept coming up. Having a stranger come into someone’s home raised <strong>safety</strong> concerns. Paying a person to cook in every kitchen also made each session <strong>expensive</strong>, which went against the whole point of being affordable. Our plans worked out to about $3.57 a meal, or $3.13 on the larger one. That left little room to pay for someone’s time.</p>
+    <h2>Pivot</h2>
+    <p>Live guidance was in our first pitch, but only as the side option. It solved both problems at once. Nobody has to enter your home, and nobody has to travel. And once the guide is on video, they don’t have to be near campus. They can be anywhere in the world.</p>
+    <p>So we kept the goal and changed the format. PrepBuddy became a <strong>global live cook-along marketplace</strong>.</p>
     <figure class="pb-logos"><img src="media/cs/prepbuddy-logo-1.jpg" width="640" height="420" alt="The first PrepBuddy logo: stacked meal-prep containers" loading="lazy"><span class="arr" aria-hidden="true">→</span><img src="media/cs/prepbuddy-logo-2.jpg" width="640" height="420" alt="The new PrepBuddy logo: a smiling chef character with a headset" loading="lazy"><figcaption>From meal prep to cook-along</figcaption></figure>
-    <h2>The new idea</h2>
-    <p>We kept the goal but changed the format. PrepBuddy became a <strong>global live cook-along marketplace</strong>. Students book a session with a guide anywhere in the world, filtering by cuisine, price and rating. Guides can be other students, home cooks or chefs. Before the session, students get a grocery list. During it, the guide walks them through the dish live, answers questions and adjusts to their tools and skill level. Afterward, AI turns the session into a personalized recipe card they can keep in their cookbook.</p>
+    <div class="tbl"><table>
+      <thead><tr><th scope="col"></th><th scope="col">Before</th><th scope="col">After</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Who cooks</th><td>A prep buddy</td><td>You, with a live guide</td></tr>
+        <tr><th scope="row">Where</th><td>In your kitchen, in person</td><td>In your kitchen, over video</td></tr>
+        <tr><th scope="row">Who it’s for</th><td>Off-campus students</td><td>Students, young professionals and food hobbyists</td></tr>
+        <tr><th scope="row">What you keep</th><td>A week of meals</td><td>A skill and a recipe card</td></tr>
+        <tr><th scope="row">AI’s job</th><td>Plan the meals</td><td>Remember every session</td></tr>
+      </tbody>
+    </table></div>
+    <h2>Features</h2>
+    <p>Students book a session with a guide, filtering by cuisine, price, rating and availability. Guides can be other students, home cooks or chefs. Before the session, students get a grocery list. During it, the guide walks them through the dish live, answers questions and adjusts to their tools and skill level. Afterward, AI turns the session into a personalized recipe card they can keep in their cookbook.</p>
     <ol class="flow four" aria-label="How the new idea works">
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg><b>Browse &amp; book</b><span>any guide, anywhere</span></li>
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><b>Get your list</b><span>groceries before the session</span></li>
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg><b>Cook live</b><span>the guide adapts to you</span></li>
       <li class="end"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg><b>Keep the recipe</b><span>an AI recipe card</span></li>
     </ol>
-    <p>The new format also opened up a bigger market. Beyond college students, it reaches the 29 million Gen Z and millennial home cooks who want better guidance. The business model followed: a 15–25% commission on each session, plus a $5–10 monthly subscription for the AI recipe library.</p>
+    <h2>New market size</h2>
+    <p>Without the in-person limit, we weren’t only serving campuses anymore, so we sized the market again from the top.</p>
+    <dl class="pb-mkt" aria-label="Second market sizing">
+      <div><dt><b>TAM</b><span>Total market</span></dt><dd><strong>173M</strong><i class="pb-bar" style="width:100%" aria-hidden="true"></i><span>U.S. adults who cook at home regularly</span><small>258M adults × 67% who cook regularly</small></dd></div>
+      <div><dt><b>SAM</b><span>Who we could serve</span></dt><dd><strong>28.6M</strong><i class="pb-bar" style="width:16.5%" aria-hidden="true"></i><span>Gen Z and millennials who cook and want better guidance</span><small>110M × 65% who cook regularly × 40% willing to learn</small></dd></div>
+      <div><dt><b>SOM</b><span>Who we could win</span></dt><dd><strong>858K</strong><i class="pb-bar" style="width:0.5%" aria-hidden="true"></i><span>Students, young professionals and food hobbyists</span><small>28.6M × 3% penetration</small></dd></div>
+    </dl>
+    <p>We used a lower share this time, 3% instead of 5%, and still reached more people: 858K instead of 585K.</p>
     <h2>Competitors</h2>
-    <p>Videos can’t answer your questions, cooking classes are expensive and need commitment, and written recipes skip the small details. PrepBuddy is the only option that’s live, personal and leaves you with a recipe you can reuse.</p>
+    <p>Videos can’t answer your questions, cooking classes are expensive and need commitment, and written recipes skip the small details. PrepBuddy is the only option we compared that’s live, personal and leaves you with a recipe you can reuse.</p>
     <div class="tbl"><table class="pb-tbl">
       <thead><tr><th scope="col"></th><th scope="col">Live &amp; personal</th><th scope="col">Global guides</th><th scope="col">AI recipe memory</th><th scope="col">Low friction</th></tr></thead>
       <tbody>
@@ -1164,11 +1328,72 @@ h2{font:800 clamp(34px,5vw,56px)/1 var(--display);letter-spacing:-.035em;margin:
         <tr><th scope="row">MasterClass</th><td>✕</td><td>~</td><td>✕</td><td>✓</td></tr>
         <tr><th scope="row">YouTube / TikTok</th><td>✕</td><td>~</td><td>✕</td><td>✓</td></tr>
         <tr><th scope="row">Cooking schools</th><td>✓</td><td>✕</td><td>✕</td><td>✕</td></tr>
+        <tr><th scope="row">Recipe blogs / cookbooks</th><td>✕</td><td>~</td><td>✕</td><td>✓</td></tr>
       </tbody>
     </table></div>
     <p class="tbl-key">✓ fully supported · ~ partly · ✕ not supported</p>
-    <h2>What’s next</h2>
+    <h2>New business model</h2>
+    <p>The transaction fee pays for each session. The subscription gives people a reason to stay, because their recipe library grows every time they cook.</p>
+    <ul class="pb-cards">
+      <li><b>Transaction fee</b><strong>15–25%</strong><span>commission on each session</span></li>
+      <li><b>User subscription</b><strong>$5–10 / month</strong><span>unlimited recipe cards, lower booking fees, priority access to popular guides</span></li>
+      <li><b>Guide premium tools</b><strong>$10 / month</strong><span>boosted profile and booking analytics</span></li>
+    </ul>
+    <h2>Roadmap &amp; ask</h2>
+    <p>Our pitch asked for $350K in pre-seed funding to build the MVP, bring on the first 100 guides, and answer one question: do people come back and book again?</p>
+    <ol class="flow four" aria-label="Twelve-month roadmap">
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M10 18h4"/></svg><b>Build the MVP</b><span>months 0–3 · booking, payments, video, AI summary</span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.2"/><path d="M3 19c0-3.5 2.7-5.5 6-5.5s6 2 6 5.5M16 14.5c2.8 0 5 1.6 5 4.5"/></svg><b>Pilot guides</b><span>months 3–6 · 50–100 guides, 5–10 cuisines, trust &amp; safety</span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16h16"/><path d="M7 15l4-4 3 3 5-7"/></svg><b>User beta</b><span>months 6–9 · 1,000 users, repeat bookings, NPS</span></li>
+      <li class="end"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M9 9h6M9 13h6"/></svg><b>AI library</b><span>months 9–12 · cookbook and subscriptions go live</span></li>
+    </ol>
+    <h2>Vision</h2>
     <p>Once we have enough data on what students cook and how they eat, the next step is a personalized AI nutritionist. It would act like a personal wellness consultant, planning your meals around your goals and taking care of you when it comes to food. It could live on your phone or even on your fridge.</p>
+    <h2>Sources</h2>
+    <p>Student numbers are from the National Center for Education Statistics. Home cooking rates are from “Trends in Home Cooking among United States Adults from 2003 to 2023” and FMI’s “What Is Gen Z Cooking Up?” Adoption rates are our own assumptions.</p>
+    <footer class="case-end"></footer>
+  </article>
+  <article class="case-body" id="case-poppi" hidden>
+    <p class="case-tag case-meta"><span><b>Role</b>Author</span></p>
+    <h1 id="cTitle-poppi">Let Poppi Be <span class="nw">Poppi<span class="pop-can" aria-hidden="true"><svg viewBox="0 0 60 100">
+        <g class="pc-fizz"><circle class="b b1" cx="24" cy="24" r="3"/><circle class="b b2" cx="34" cy="26" r="2.2"/><circle class="b b3" cx="29" cy="22" r="2.6"/><circle class="b b4" cx="38" cy="24" r="1.8"/>
+          <path class="burst" d="M29 6v-4M21 9l-3-3M37 9l3-3M17 15h-4M41 15h4"/></g>
+        <g class="pc-can"><path d="M15 34q0-6 4-7h22q4 1 4 7v48q0 6-4 7H19q-4-1-4-7z"/><path d="M19 27q11-3 22 0"/><path d="M24 26.5v-2.5h7" class="tab"/><path d="M15 50h30v16H15z" class="band"/><circle cx="30" cy="58" r="3.2" class="dot"/></g>
+      </svg></span></span></h1>
+    <p class="case-lede long">As someone interested in CPG and a drink enthusiast, here’s how <em>The Innovator’s Solution</em> and its Resources, Processes and Values framework explain why consumer goods giants buy small brands, and why they should leave them alone. Here’s a summary of my paper. You can read the full paper <a href="media/innovators-solution-paper.pdf" target="_blank" rel="noopener" aria-label="Read the full paper (PDF)">here</a>.</p>
+    <h2>The framework</h2>
+    <p>The book argues that strategy has to fit the circumstance. RPV applies that to organizations: what a company can do depends on three things, and the ones that make it strong in its core business can become disabilities in a new one.</p>
+    <div class="tbl"><table>
+      <thead><tr><th scope="col"></th><th scope="col">What it means</th><th scope="col">At a CPG giant</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Resources</th><td>What a company has</td><td>Distribution, scale, cash</td></tr>
+        <tr><th scope="row">Processes</th><td>How it works</td><td>Efficient mass production</td></tr>
+        <tr><th scope="row">Values</th><td>How it decides what matters</td><td>Products that already sell in high volume</td></tr>
+      </tbody>
+    </table></div>
+    <p>The acquisition rule follows. If you’re buying resources that fit your business model, integrate them. If you’re buying processes and values, keep the company separate.</p>
+    <h2>When integration goes wrong</h2>
+    <p>Algar, a Brazilian conglomerate, took a 70% stake in the solar startup Alsol and folded it into its corporate processes. Alsol needed capital and patience. Algar’s values prioritized low-risk, short-term, steady cash flows. It was buying new processes and values but integrating them like a resource, and it suffocated Alsol’s growth.</p>
+    <h2>Why PepsiCo bought Poppi</h2>
+    <p>PepsiCo paid $1.95 billion for a soda brand built on TikTok and culture-first marketing. Zero-sugar soda had existed for decades. What set Poppi apart was the community and identity it built online, and PepsiCo’s processes aren’t made for that. Buying Poppi was a way to acquire capabilities it couldn’t easily develop itself, and it signaled that it would keep the brand autonomous. P&amp;G followed a similar path with Farmacy, Tula, First Aid Beauty and Ouai, keeping their founders and teams.</p>
+    <ol class="flow three" aria-label="How identity brands grow through acquisition">
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4L7 20M17 4l-2 16M4 9h16M4 15h16"/></svg><b>Foothold</b><span>TikTok, direct-to-consumer, specialty retail</span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" stroke-dasharray="3 3"/><circle cx="12" cy="12" r="3"/></svg><b>Acquire</b><span>keep the brand apart</span></li>
+      <li class="end"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16h16"/><path d="M7 15l4-4 3 3 5-7M15 7h4v4"/></svg><b>Scale</b><span>add resources, not rules</span></li>
+    </ol>
+    <p>The risk is in the last step: pushing an identity-driven brand into mass channels can dilute the very identity the incumbent paid for.</p>
+    <h2>What the book misses</h2>
+    <p>The book says entrants win through low-end or new-market footholds. Hot Girl Pickles did neither. It entered a crowded grocery aisle, charged a premium for a product that wasn’t cheaper or simpler, and competed on identity. Liquid Death turned canned water into a $1.4 billion company largely through branding.</p>
+    <p>Jobs-to-be-done explains part of this, since people hire these products for how they feel and where they belong. But “help me feel trendy” is a job shared by countless products, and what counts as trendy changes in months. The framework explains why a trend-driven brand sold, but it can’t predict which one will win or how long it will last.</p>
+    <h2>References</h2>
+    <ol>
+      <li>Christensen, C. M., &amp; Raynor, M. E. (2003). <em>The Innovator’s Solution: Creating and Sustaining Successful Growth</em>. Harvard Business School Press.</li>
+      <li>Sine, W. D., &amp; Mougeot Stroock, L. (2021). <em>Algar Ventures: Corporate Venture Capital in a Brazilian Family Conglomerate</em> [Case study]. Cornell SC Johnson College of Business.</li>
+      <li>PepsiCo. (2025, May 19). PepsiCo completes acquisition of poppi [Press release]. <a href="https://www.pepsico.com/newsroom/press-releases/2025/pepsico-completes-acquisition-of-poppi-accelerating-strategic-portfolio-transformation" target="_blank" rel="noopener">pepsico.com</a></li>
+      <li>Part of Pepsi now, Poppi will map out integration deliberately; no word yet on distribution cutover; “Let Poppi be Poppi.” (2025, May 21). <em>Beverage Business Insights</em>, 22(102). <a href="https://beerinsights.com/archive-article/55878" target="_blank" rel="noopener">beerinsights.com</a></li>
+      <li>Fine, J. B. (2022, March 4). P&amp;G creates new specialty beauty division. <em>WWD</em>. <a href="https://www.yahoo.com/lifestyle/p-g-creates-specialty-beauty-050118711.html" target="_blank" rel="noopener">yahoo.com</a></li>
+      <li>Doering, C. (2024, March 11). Liquid Death valued at $1.4B after latest funding round. <em>Food Dive</em>. <a href="https://www.fooddive.com/news/liquid-death-funding-investment/709912/" target="_blank" rel="noopener">fooddive.com</a></li>
+    </ol>
     <footer class="case-end"></footer>
   </article>
 </div>
@@ -1345,7 +1570,7 @@ h2{font:800 clamp(34px,5vw,56px)/1 var(--display);letter-spacing:-.035em;margin:
       <p class="r-head">Sun's Recording<br><small>receipt</small></p>
       <p class="r-row"><span>4 drinks</span><span>original tracks</span></p>
       <p class="r-row"><span>4 reels</span><span>film scores</span></p>
-      <p class="r-row"><span>Tools</span><span>Pro Tools · Reaper</span></p>
+      <p class="r-row"><span>Tools</span><span>Pro Tools + Reaper</span></p>
       <p class="r-row total"><span>Total</span><span>on the house</span></p>
       <p class="r-foot">Thanks for listening. Come back soon.</p>
     </div>
@@ -1794,14 +2019,14 @@ function covers(){
 }
 
 const caseEl = document.getElementById('case'); let caseFrom = null;
-const CASES = {"jiralite": "Products", "filewatcher": "Products", "medsim": "Products", "alphavet": "Products", "robot": "Products", "major": "Data analysis", "cafe": "Data analysis", "prepbuddy": "Business development"};
-const CASE_ORDER = ["jiralite", "filewatcher", "medsim", "alphavet", "robot", "major", "cafe", "prepbuddy"], CASE_NAMES = {"jiralite": "JiraLite", "filewatcher": "File Watcher", "medsim": "MedSimAI", "alphavet": "Alphavet", "robot": "Robots That Call Elevators", "major": "Choosing a major", "cafe": "Café sales", "prepbuddy": "PrepBuddy"};
+const CASES = {"jiralite": "Products", "filewatcher": "Products", "medsim": "Products", "alphavet": "Products", "robot": "Products", "major": "Data analysis", "cafe": "Data analysis", "ev": "Data analysis", "prepbuddy": "Innovation & strategy", "poppi": "Innovation & strategy"};
+const CASE_ORDER = ["jiralite", "filewatcher", "medsim", "alphavet", "robot", "major", "cafe", "ev", "prepbuddy", "poppi"], CASE_NAMES = {"jiralite": "JiraLite", "filewatcher": "File Watcher", "medsim": "MedSimAI", "alphavet": "Alphavet", "robot": "Robots That Call Elevators", "major": "Choosing a major", "cafe": "Café sales", "ev": "EV chargers", "prepbuddy": "PrepBuddy", "poppi": "Let Poppi Be Poppi"};
 function openCase(key, push){
   if (caseEl.hidden) caseFrom = document.activeElement;
   caseEl.querySelectorAll('video').forEach(v => v.pause());
   caseEl.querySelectorAll('.case-body').forEach(a => a.hidden = a.id !== 'case-'+key);
   caseEl.setAttribute('aria-labelledby', 'cTitle-'+key);
-  document.getElementById('cKick').textContent = CASES[key] + ' · Case study';
+  document.getElementById('cKick').textContent = CASES[key];
   const wasOpen = !caseEl.hidden;
   caseEl.hidden = false; caseEl.scrollTop = 0;
   document.body.style.overflow = 'hidden'; document.getElementById('cBack').focus();
@@ -1866,21 +2091,32 @@ setTimeout(() => { const w = document.querySelector('.sun-word'); if (w && !w.cl
 
 
 
-/* products: projector screen follows the hovered / focused row */
+/* products: app window slides level with the hovered / focused row */
 (() => {
   const scr = document.querySelector('.pscreen'); if (!scr) return;
-  const imgs = [...scr.querySelectorAll('.ps-img img')], cap = scr.querySelector('.ps-cap'), caps = JSON.parse(cap.dataset.caps);
-  const rows = [...document.querySelectorAll('#build .track')];
-  let t;
-  const show = (k, quiet) => { clearTimeout(t); imgs.forEach(im => im.classList.toggle('on', im.dataset.k === k)); scr.classList.toggle('has', !!k);
-    cap.style.opacity = 0; setTimeout(() => { cap.innerHTML = k ? caps[k] : '&nbsp;'; cap.style.opacity = 1; }, 120);
-    rows.forEach(r => r.classList.toggle('lit', !quiet && r.dataset.p === k)); };
-  show('jiralite', true);
-  rows.forEach(r => { r.addEventListener('mouseenter', () => show(r.dataset.p)); r.addEventListener('focus', () => show(r.dataset.p)); });
-  document.querySelector('#build .tracks').addEventListener('mouseleave', () => { if (!auto.matches) t = setTimeout(() => show('jiralite', true), 500); });
-  // on touch screens and narrow layouts, the row passing the middle of the screen is projected
-  const auto = matchMedia('(max-width:899px), (hover:none)');
-  const io = new IntersectionObserver(es => { if (!auto.matches) return; es.forEach(e => { if (e.isIntersecting) show(e.target.dataset.p); }); },
+  const win = scr.querySelector('.ps-win'), imgs = [...scr.querySelectorAll('.ps-img img')], name = scr.querySelector('.ps-name'), kind = scr.querySelector('.ps-kind');
+  const list = document.querySelector('#build .tracks'), rows = [...list.querySelectorAll('.track')];
+  const auto = matchMedia('(max-width:899px), (hover:none)'), narrow = matchMedia('(max-width:899px)');
+  let cur = rows[0];
+  const place = () => {
+    if (narrow.matches) { win.style.removeProperty('--y'); return; }
+    const a = scr.getBoundingClientRect(), r = cur.getBoundingClientRect();
+    win.style.setProperty('--y', Math.max(0, Math.min(r.top - a.top + r.height/2 - win.offsetHeight/2, a.height - win.offsetHeight)) + 'px');
+  };
+  const show = (row, lit) => {
+    cur = row;
+    imgs.forEach(im => im.classList.toggle('on', im.dataset.k === row.dataset.p));
+    name.textContent = row.querySelector('.t').textContent; kind.textContent = row.querySelector('.r').textContent;
+    rows.forEach(r => r.classList.toggle('lit', lit && r === row));
+    place();
+  };
+  show(cur, false);
+  rows.forEach(r => { r.addEventListener('mouseenter', () => show(r, true)); r.addEventListener('focus', () => show(r, true)); });
+  document.querySelector('.pgrid').addEventListener('mouseleave', () => { if (!auto.matches) show(cur, false); });
+  win.addEventListener('click', () => openP(cur.dataset.p));
+  new ResizeObserver(place).observe(list);
+  // on touch screens and narrow layouts, the row passing the middle of the screen is shown
+  const io = new IntersectionObserver(es => { if (!auto.matches) return; es.forEach(e => { if (e.isIntersecting) show(e.target, true); }); },
     { rootMargin: '-55% 0px -35% 0px' });
   rows.forEach(r => io.observe(r));
 })();
@@ -2018,5 +2254,12 @@ else requestAnimationFrame(frame);
   addEventListener('keydown', e => { if (e.key === 'Escape' && !lb.hidden) { e.stopImmediatePropagation(); close(); } }, true);
 })();
 </script>
+<script>
+/* keep the hero scene vivid; fade the drawings behind content once you scroll past it */
+(() => { const f = document.querySelector('.scene-fade'); if (!f) return;
+  const set = () => { const h = innerHeight, t = Math.min(1, Math.max(0, (scrollY - h*.35) / (h*.4))); f.style.setProperty('--fade', t.toFixed(3)); };
+  addEventListener('scroll', set, {passive:true}); addEventListener('resize', set); set(); })();
+</script>
+
 
 </html>
